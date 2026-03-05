@@ -464,9 +464,20 @@ def main() -> None:
             if not new:
                 continue
 
-            # prevent duplicates ignoring case
+            new_lower = new.lower()
+            old_lower = old_key.lower()
+
+            # Allow rename if it's the same name ignoring case
+            if new_lower == old_lower:
+                rename_list(data, old_key, new)
+                continue
+
+            # Block rename if another list already matches (case-insensitive),
+            # but ignore the current list being renamed.
             for list_name in data["lists"]:
-                if list_name.lower() == new.lower():
+                if list_name == old_key:
+                    continue
+                if list_name.lower() == new_lower:
                     print("A list with that name already exists.")
                     input("(press Enter)")
                     break
